@@ -1,3 +1,10 @@
+/*
+ * routeReducer
+ *
+ * The reducer merges route location changes into our immutable state.
+ * The change is necessitated by moving to react-router-redux@4
+ *
+ */
 import { fromJS } from 'immutable';
 import { LOCATION_CHANGE } from 'react-router-redux';
 
@@ -14,13 +21,14 @@ const initialState = fromJS({
  * @returns {object}
  */
 export function routeReducer(state = initialState, action) {
-  if (action.type === LOCATION_CHANGE) {
-    return state.merge({
-      locationBeforeTransitions: action.payload,
-    });
+  switch (action.type) {
+    case LOCATION_CHANGE:
+      return state.merge({
+        locationBeforeTransitions: action.payload,
+      });
+    default:
+      return state;
   }
-
-  return state;
 }
 
 export default routeReducer;
