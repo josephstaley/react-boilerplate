@@ -12,13 +12,10 @@ import { createSelector } from 'reselect';
 import { IntlProvider } from 'react-intl';
 import { selectLocale } from './selectors';
 
-// Import i18n messages
-import { translationMessages } from '../../i18n';
-
 export class LanguageProvider extends React.Component { // eslint-disable-line react/prefer-stateless-function
   render() {
     return (
-      <IntlProvider locale={this.props.locale} messages={translationMessages[this.props.locale]}>
+      <IntlProvider locale={this.props.locale} messages={this.props.messages[this.props.locale]}>
         {this.props.children}
       </IntlProvider>
     );
@@ -27,6 +24,7 @@ export class LanguageProvider extends React.Component { // eslint-disable-line r
 
 LanguageProvider.propTypes = {
   locale: React.PropTypes.string,
+  messages: React.PropTypes.object,
   children: React.PropTypes.element.isRequired,
 };
 
