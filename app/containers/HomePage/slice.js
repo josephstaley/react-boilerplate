@@ -16,9 +16,6 @@ import { createSlice } from '@reduxjs/toolkit';
 // The initial state of the HomePage container
 export const initialState = {
   username: '',
-  repositories: [],
-  loading: false,
-  error: false,
 };
 
 const slice = createSlice({
@@ -30,28 +27,9 @@ const slice = createSlice({
       const username = action.payload.username.replace(/@/gi, '');
       state.username = username;
     },
-    loadRepos(state) {
-      state.loading = true;
-      state.error = false;
-      state.repositories = [];
-    },
-    reposLoaded(state, action) {
-      const { repos } = action.payload;
-      state.repositories = repos;
-      state.loading = false;
-    },
-    repoLoadingError(state) {
-      state.error = true;
-      state.loading = false;
-    },
   },
 });
 
-export const {
-  changeUsername,
-  loadRepos,
-  reposLoaded,
-  repoLoadingError,
-} = slice.actions;
+export const { changeUsername } = slice.actions;
 
 export const { reducer } = slice;
