@@ -14,7 +14,7 @@ import * as ReactDOM from 'react-dom';
 import { Provider } from 'react-redux';
 import { ConnectedRouter } from 'connected-react-router';
 import FontFaceObserver from 'fontfaceobserver';
-import * as serviceWorker from './serviceWorker';
+import * as serviceWorker from 'serviceWorker';
 
 import { history } from 'utils/history';
 import 'sanitize.css/sanitize.css';
@@ -22,15 +22,9 @@ import 'sanitize.css/sanitize.css';
 // Import root app
 import { App } from 'app';
 
-// Import Language Provider
-
-// Load the favicon and the .htaccess file
-// import '!file-loader?name=[name].[ext]!./images/favicon.ico';
-// import 'file-loader?name=.htaccess!./.htaccess';
-
 import { HelmetProvider } from 'react-helmet-async';
 
-import { configureAppStore } from './store/configureStore';
+import { configureAppStore } from 'store/configureStore';
 
 import './locales/i18n';
 import { ThemeProvider } from 'styles/theme/ThemeProvider';
